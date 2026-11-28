@@ -4,6 +4,18 @@ plugins {
 
 base { archivesName = 'azerya-worldgen' }
 
+fabricApi {
+    // Client game test: renders the V10 model in a real client and saves screenshots
+    // (./gradlew runClientGameTest, needs a display, e.g. xvfb-run). Not part of build.
+    configureTests {
+        createSourceSet = true
+        modId = 'azerya_worldgen_gametest'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
 loom {
     mods {
         azerya_worldgen { sourceSet sourceSets.main }

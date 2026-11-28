@@ -90,10 +90,10 @@ final class TriceratopsGoals {
                 mob.getNavigation().stop();
             }
             if (--attackCooldown <= 0 && distSq <= reach * reach && mob.level() instanceof ServerLevel level) {
-                attackCooldown = 30 + mob.getRandom().nextInt(15);
+                attackCooldown = 22 + mob.getRandom().nextInt(12);
                 mob.triggerAnim("action", "attack");
                 // Duel shoves are weaker than a defensive charge.
-                float damage = (float) (mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) * 0.6 * (0.5 + 0.5 * mob.strength()));
+                float damage = (float) (mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) * 0.8 * (0.5 + 0.5 * mob.strength()));
                 if (other.hurtServer(level, mob.damageSources().mobAttack(mob), damage)) {
                     if (mob.getRandom().nextDouble() < c.mortalWoundChancePerHit) other.inflictMortalWound();
                     else if (mob.getRandom().nextDouble() < c.injuryChancePerHit) other.addInjury();

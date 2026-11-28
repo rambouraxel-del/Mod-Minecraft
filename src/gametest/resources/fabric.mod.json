@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "azerya_worldgen_gametest",
+  "version": "1.0.0",
+  "name": "Azerya Worldgen client game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["fr.azerya.worldgen.triceratops.gametest.TriceratopsRenderGameTest"]
+  },
+  "depends": { "azerya_worldgen": "*", "fabric-client-gametest-api-v1": "*" }
+}
