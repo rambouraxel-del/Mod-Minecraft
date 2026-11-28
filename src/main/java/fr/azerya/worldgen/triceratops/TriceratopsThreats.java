@@ -41,7 +41,8 @@ final class TriceratopsThreats {
             threats.add(alarm.threat());
         }
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(c.threatRadius),
-                e -> e.isAlive() && e.getType().builtInRegistryHolder().is(THREATS))) {
+                e -> e.isAlive() && e.getType().builtInRegistryHolder().is(THREATS)
+                        && !(e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isTame()))) {
             if (threats.contains(e)) continue;
             boolean targetsHerd = e instanceof net.minecraft.world.entity.Mob m && m.getTarget() instanceof TriceratopsEntity;
             if (targetsHerd || self.distanceToSqr(e) < PROXIMITY * PROXIMITY) threats.add(e);

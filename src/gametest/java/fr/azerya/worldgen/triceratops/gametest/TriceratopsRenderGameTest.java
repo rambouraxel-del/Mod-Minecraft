@@ -23,7 +23,6 @@ public final class TriceratopsRenderGameTest implements FabricClientGameTest {
         Path out = Path.of(System.getProperty("azerya.screens", "triceratops-screens")).toAbsolutePath();
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
             sp.getConnection().waitForChunksRender();
-            ctx.runOnClient(mc -> mc.options.hideGui = true);
             var server = sp.getServer();
             server.runCommand("time set noon");
             server.runCommand("weather clear");
