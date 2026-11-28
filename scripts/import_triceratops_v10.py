@@ -16,8 +16,8 @@ REPO = Path(__file__).resolve().parents[1]
 RESOURCES = REPO / "src" / "main" / "resources" / "assets" / "azerya_worldgen"
 SOURCES = REPO / "art-source" / "triceratops" / "V10"
 FILES = {
-    "assets/bestiaire/geo/triceratops.geo.json": RESOURCES / "geo" / "triceratops.geo.json",
-    "assets/bestiaire/animations/triceratops.animation.json": RESOURCES / "animations" / "triceratops.animation.json",
+    "assets/bestiaire/geo/triceratops.geo.json": RESOURCES / "geckolib" / "models" / "entity" / "triceratops.geo.json",
+    "assets/bestiaire/animations/triceratops.animation.json": RESOURCES / "geckolib" / "animations" / "entity" / "triceratops.animation.json",
     "assets/bestiaire/textures/entity/triceratops.png": RESOURCES / "textures" / "entity" / "triceratops.png",
     "triceratops.bbmodel": SOURCES / "triceratops.bbmodel",
     "triceratops.glb": SOURCES / "triceratops.glb",

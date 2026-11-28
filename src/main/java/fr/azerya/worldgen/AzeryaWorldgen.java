@@ -16,6 +16,7 @@ public final class AzeryaWorldgen implements ModInitializer {
     public void onInitialize() {
         Registry.register(BuiltInRegistries.BIOME_SOURCE, Identifier.fromNamespaceAndPath(ID, "climate"), PlanetBiomes.CODEC);
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, Identifier.fromNamespaceAndPath(ID, "planet"), PlanetChunkGenerator.CODEC);
+        fr.azerya.worldgen.triceratops.TriceratopsMod.init();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             var overworld = server.overworld();
             if (overworld.getChunkSource().getGenerator() instanceof PlanetChunkGenerator) {

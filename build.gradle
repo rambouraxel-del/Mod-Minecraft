@@ -10,10 +10,20 @@ loom {
     }
 }
 
+repositories {
+    // GeckoLib 5 for Minecraft 26.x is published on Modrinth (official GeckoLib project page);
+    // the legacy Cloudsmith repository stops at 1.21.11.
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "maven.modrinth:geckolib:${project.geckolib_version}"
 }
 
 processResources {
@@ -34,7 +44,13 @@ tasks.register('geographyChecks', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'fr.azerya.worldgen.geo.GeographyChecks'
 }
-tasks.named('check') { dependsOn tasks.named('geographyChecks') }
+tasks.register('triceratopsChecks', JavaExec) {
+    group = 'verification'
+    description = 'Checks herd, dominance and threat decision rules of the Triceratops AI.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'fr.azerya.worldgen.triceratops.TriceratopsChecks'
+}
+tasks.named('check') { dependsOn tasks.named('geographyChecks'), tasks.named('triceratopsChecks') }
 
 // Verification uses the standalone geographyChecks entry point above.
 tasks.named('test') { failOnNoDiscoveredTests = false }
