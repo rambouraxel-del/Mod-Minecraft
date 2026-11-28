@@ -36,6 +36,12 @@ public final class TriceratopsMod {
     public static final Item SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, EGG_KEY,
             new SpawnEggItem(new Item.Properties().setId(EGG_KEY).spawnEgg(TRICERATOPS)));
 
+    public static final ResourceKey<Item> SCANNER_KEY =
+            ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AzeryaWorldgen.ID, "triceratops_scanner"));
+    /** Right-click a Triceratops to read all its statistics and AI state. */
+    public static final Item SCANNER = Registry.register(BuiltInRegistries.ITEM, SCANNER_KEY,
+            new TriceratopsScannerItem(new Item.Properties().setId(SCANNER_KEY).stacksTo(1)));
+
     private TriceratopsMod() {}
 
     public static void init() {
@@ -43,6 +49,8 @@ public final class TriceratopsMod {
         FabricDefaultAttributeRegistry.register(TRICERATOPS, TriceratopsEntity.createAttributes());
         ResourceKey<CreativeModeTab> spawnEggs = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("spawn_eggs"));
         CreativeModeTabEvents.modifyOutputEvent(spawnEggs).register(output -> output.accept(SPAWN_EGG));
+        ResourceKey<CreativeModeTab> tools = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("tools_and_utilities"));
+        CreativeModeTabEvents.modifyOutputEvent(tools).register(output -> output.accept(SCANNER));
 
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof TriceratopsEntity t) HerdManager.of(level).onLoad(t);

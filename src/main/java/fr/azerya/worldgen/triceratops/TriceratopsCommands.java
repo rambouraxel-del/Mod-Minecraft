@@ -25,7 +25,7 @@ import java.util.UUID;
  * {@code /triceratops ...} test and debug commands (game master level).
  * <ul>
  *   <li>{@code spawn <male|female> [count]} and {@code group <males> <females>}: solitary adults that form herds by themselves</li>
- *   <li>{@code info}: state of the nearest adult; {@code herds}: every loaded herd</li>
+ *   <li>{@code scan}: full scanner report of the nearest adult; {@code info}: one-line state; {@code herds}: every loaded herd</li>
  *   <li>{@code challenge}: runs the daily challenge roll now; {@code duel}: forces a duel in the nearest herd</li>
  *   <li>{@code wound <none|light|severe|mortal>}, {@code needs <hunger> <thirst>}</li>
  *   <li>{@code predator <type> <count>}: hostile mobs that target the nearest adult</li>
@@ -50,6 +50,7 @@ final class TriceratopsCommands {
                                         .executes(ctx -> group(ctx, IntegerArgumentType.getInteger(ctx, "males"), IntegerArgumentType.getInteger(ctx, "females"))))))
                 .then(Commands.literal("info").executes(TriceratopsCommands::info))
                 .then(Commands.literal("herds").executes(TriceratopsCommands::herds))
+                .then(Commands.literal("scan").executes(TriceratopsCommands::scan))
                 .then(Commands.literal("challenge").executes(TriceratopsCommands::challenge))
                 .then(Commands.literal("duel").executes(TriceratopsCommands::duel))
                 .then(Commands.literal("wound")
@@ -121,6 +122,16 @@ final class TriceratopsCommands {
                 e.inDuel() ? "duelling " + e.duelOpponent().shortId() : e.fleeFrom != null ? "fleeing" : e.getTarget() != null ? "fighting" : e.isGrazing() ? "grazing" : "calm");
         AzeryaWorldgen.LOGGER.info("[Triceratops] info {}", text);
         return ok(ctx, text);
+    }
+
+    private static int scan(CommandContext<CommandSourceStack> ctx) {
+        TriceratopsEntity e = nearest(ctx.getSource());
+        if (e == null) return fail(ctx, "No Triceratops within 48 blocks");
+        for (Component line : TriceratopsScannerItem.report(e, ctx.getSource().getLevel())) {
+            ctx.getSource().sendSuccess(() -> line, false);
+            AzeryaWorldgen.LOGGER.info("[Triceratops] scan {}", line.getString());
+        }
+        return 1;
     }
 
     private static int herds(CommandContext<CommandSourceStack> ctx) {

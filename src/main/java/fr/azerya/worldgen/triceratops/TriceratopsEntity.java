@@ -313,20 +313,37 @@ public class TriceratopsEntity extends PathfinderMob implements GeoEntity {
 
     /** Daily challenge decision; returns the chance used, or -1 when not applicable. */
     private double rollDailyChallenge(ServerLevel level, HerdManager manager, long now) {
-        Herd herd = manager.herd(herdId);
-        if (herd == null || !isMale() || isDominant() || inDuel() || herd.dominant() == null) return -1;
-        TriceratopsEntity dominant = manager.loaded(herd.dominant());
-        if (dominant == null || !dominant.isAlive() || distanceToSqr(dominant) > 48 * 48) return -1;
-        TriceratopsConfig c = TriceratopsConfig.get();
-        double chance = HerdRules.dailyChallengeChance(c, dominant.condition(), condition(),
-                HerdRules.estimatedWinChance(strength(), dominant.strength()),
-                now < challengeCooldownUntil,
-                now < herd.lastDuelGameTime + c.dominantCooldownDays * DAY);
+        double chance = challengeChance(manager, now);
+        if (chance < 0) return -1;
+        TriceratopsEntity dominant = manager.loaded(manager.herd(herdId).dominant());
         boolean go = getRandom().nextDouble() < chance;
         HerdManager.debug("{} daily challenge roll: chance={} -> {}", shortId(), String.format("%.3f", chance), go);
         if (go && fleeFrom == null && getTarget() == null) startDuel(dominant);
         return chance;
     }
+
+    /**
+     * Today's chance that this subordinate challenges its dominant, without rolling.
+     * Returns -1 when not applicable (female, dominant, solitary, duelling, dominant absent).
+     */
+    public double challengeChance(HerdManager manager, long now) {
+        Herd herd = manager.herd(herdId);
+        if (herd == null || !isMale() || isDominant() || inDuel() || herd.dominant() == null) return -1;
+        TriceratopsEntity dominant = manager.loaded(herd.dominant());
+        if (dominant == null || !dominant.isAlive() || distanceToSqr(dominant) > 48 * 48) return -1;
+        TriceratopsConfig c = TriceratopsConfig.get();
+        return HerdRules.dailyChallengeChance(c, dominant.condition(), condition(),
+                HerdRules.estimatedWinChance(strength(), dominant.strength()),
+                now < challengeCooldownUntil,
+                now < herd.lastDuelGameTime + c.dominantCooldownDays * DAY);
+    }
+
+    // Read-only values for the scanner.
+    public int mortalStage() { return mortalStage; }
+    public int mortalTimer() { return mortalTimer; }
+    public int injuryHealTimer() { return injuryHealTimer; }
+    public long nextChallengeRoll() { return nextChallengeRoll; }
+    public long rejoinCooldownUntil() { return rejoinCooldownUntil; }
 
     /** Runs the daily roll now (debug command); returns the chance used, -1 if not applicable. */
     public double forceChallengeRoll() {

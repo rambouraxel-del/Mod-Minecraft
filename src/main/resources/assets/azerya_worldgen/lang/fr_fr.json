@@ -1,5 +1,6 @@
 {
   "generator.azerya_worldgen.miniature_planet": "Azerya – Planète miniature",
   "entity.azerya_worldgen.triceratops": "Tricératops",
-  "item.azerya_worldgen.triceratops_spawn_egg": "Œuf d'apparition de tricératops"
+  "item.azerya_worldgen.triceratops_spawn_egg": "Œuf d'apparition de tricératops",
+  "item.azerya_worldgen.triceratops_scanner": "Scanner de tricératops"
 }

@@ -14,6 +14,14 @@
   État sauvegardé : sexe, troupeau, dominance, blessures, besoins, cooldowns.
 - Réglages : `config/azerya_triceratops.json` (créé au premier lancement).
 
+## Scanner
+Objet **Scanner de tricératops** (onglet Outils et utilitaires, ou `/give @s azerya_worldgen:triceratops_scanner`) :
+clic droit sur un Tricératops pour afficher dans le chat identité, PV et état, force estimée, blessures (temps de guérison),
+blessure mortelle (stade, prochaine perte), faim, soif, troupeau (composition, chef, dominant), hiérarchie
+(chance de défi du jour, cooldowns, protection du dominant), comportement en cours, alerte du troupeau, attributs et position.
+`/triceratops scan` affiche le même rapport pour le Tricératops le plus proche. Lecture seule : le scan ne modifie rien.
+Icône provisoire : longue-vue vanilla. Pas de recette d'artisanat. Vérifié par compilation et relecture, pas en jeu.
+
 ## Tests exécutés
 - `./gradlew build` : OK. `GeographyChecks` (worldgen) OK, `TriceratopsChecks` 50/50 OK.
 - `scripts/triceratops_scenarios.py` sur serveur dédié : 11/11 OK — formation de troupeaux (12 adultes → 3M+5F et 2M+2F),
@@ -27,6 +35,6 @@
 
 ## Commandes (opérateur)
 `/summon azerya_worldgen:triceratops` · `/triceratops spawn male|female [n]` · `/triceratops group <mâles> <femelles>` ·
-`/triceratops info` · `/triceratops herds` · `/triceratops challenge` · `/triceratops duel` ·
+`/triceratops scan` · `/triceratops info` · `/triceratops herds` · `/triceratops challenge` · `/triceratops duel` ·
 `/triceratops wound none|light|severe|mortal` · `/triceratops needs <faim> <soif>` ·
 `/triceratops predator zombie|ravager|wolf|vindicator <n>` · `/triceratops anim <clip>|none` · `/triceratops debug on|off`
